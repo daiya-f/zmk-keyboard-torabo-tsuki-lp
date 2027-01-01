@@ -1,1 +1,9 @@
-# stub: board_root/snippet_root only, no extra Kconfig entries
+# board_root/snippet_root plus the options used by this repository's src/
+
+config TORABO_PROFILE_LED
+    bool "Show whether BLE profiles are free on the status LED"
+    depends on ZMK_BLE && ZMK_SPLIT_ROLE_CENTRAL && !ZMK_STATUS_LED
+    help
+      Replaces zmk-feature-status-led on the central half. A free profile is
+      shown with a long blink, a paired but disconnected one with two short
+      blinks. F24 shows all profiles in order.
